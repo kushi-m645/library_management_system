@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System | Hash Table</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>📚 Library Management System</h1>
+    <p>Hash Table using Separate Chaining · ISBN search · Algorithm execution timer</p>
+  </header>
+
+  <main>
+    <section class="stats">
+      <article class="card"><div class="stat-label">Books in library</div><div class="stat-value" id="bookCount">0</div></article>
+      <article class="card"><div class="stat-label">Hash table capacity</div><div class="stat-value" id="capacity">17</div></article>
+      <article class="card"><div class="stat-label">Last operation time</div><div class="stat-value timer" id="lastTime">— ms</div></article>
+    </section>
+
+    <section class="layout">
+      <article class="panel">
+        <h2>Add a new book</h2>
+        <label for="isbn">ISBN (unique key)</label><input id="isbn" placeholder="e.g. 978101">
+        <label for="title">Book title</label><input id="title" placeholder="e.g. Python Basics">
+        <label for="author">Author</label><input id="author" placeholder="e.g. John Smith">
+        <label for="year">Publication year</label><input id="year" type="number" placeholder="e.g. 2025">
+        <label for="category">Category</label><input id="category" placeholder="e.g. Programming">
+        <div class="actions"><button id="addBtn">Add book</button><button class="secondary" id="sampleBtn">Load sample books</button></div>
+        <div class="message" id="addMessage">Enter book details and select Add book.</div>
+      </article>
+
+      <article class="panel">
+        <h2>Search or delete by ISBN</h2>
+        <label for="lookupIsbn">ISBN</label><input id="lookupIsbn" placeholder="Enter ISBN to search or delete">
+        <div class="actions"><button id="searchBtn">Search book</button><button class="danger" id="deleteBtn">Delete book</button></div>
+        <div class="message" id="lookupMessage">Search and delete operations use the ISBN hash key.</div>
+        <div class="timer-area"><div class="stat-label">Latest algorithm measured</div><strong id="operationName">No operation yet</strong><div class="stat-label">Execution time</div><div class="timer" id="operationTime">— ms</div></div>
+      </article>
+    </section>
+
+    <section class="panel full">
+      <h2>All books <span class="pill">Alphabetical order</span></h2>
+      <p class="small">Records are stored in the Hash Table by ISBN. For alphabetical display, records are copied to an array and sorted by title using Merge Sort.</p>
+      <button id="sortBtn">Sort and display A–Z</button><button class="secondary" id="showBtn">Show current records</button>
+      <div class="table-wrap">
+        <table><thead><tr><th>ISBN</th><th>Book title</th><th>Author</th><th>Year</th><th>Category</th></tr></thead>
+          <tbody id="bookRows"><tr><td colspan="5">No books yet. Add a book or load sample books.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="message" id="sortMessage">Alphabetical sorting time will appear here.</div>
+    </section>
+
+    <section class="panel full">
+      <h2>Algorithm information</h2>
+      <p class="small"><b>Hash function:</b> converts an ISBN string into a bucket index. <b>Collision handling:</b> Separate Chaining stores multiple records in one bucket when collisions occur. Average insertion, search and deletion: O(1); worst case: O(n).</p>
+      <p class="small"><b>Sorting:</b> Merge Sort arranges titles alphabetically in O(n log n) time and O(n) auxiliary space.</p>
+      <p class="small"><b>Timer:</b> JavaScript performance.now() measures algorithm execution time in milliseconds. Results vary with hardware, browser and dataset size.</p>
+    </section>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
